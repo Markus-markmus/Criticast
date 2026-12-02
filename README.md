@@ -1,4 +1,4 @@
-# CritiCast: predicting Metacritic critic scores from pre-release game metadata
+# Criticast: predicting Metacritic critic scores from pre-release game metadata
 
 MLME mini-project 2026, Markus Engel Møller
 
@@ -6,7 +6,7 @@ MLME mini-project 2026, Markus Engel Møller
 A regression model that predicts a video game's Metacritic critic score (0-100) using only information known before release: platform, release year, genre, publisher, developer and age rating. It is an advisory prototype, not a decision-maker.
 
 ## Data
-- Kaggle dataset "Video Game Sales with Ratings" (Metacritic scores combined with VGChartz sales data): https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings. Author: [add the author name from the Kaggle page].
+- Kaggle dataset "Video Game Sales with Ratings" (Metacritic scores combined with VGChartz sales data): https://www.kaggle.com/datasets/rush4ratio/video-game-sales-with-ratings. Author: Rush Kirubi.
 - 16,719 games in total, 8,137 with a critic score, 7,983 after dropping games without a release year. Games released 1996-2016.
 - The dataset is **not included** in this repository. Download it from Kaggle and place the CSV (`Video_Games_Sales_as_at_22_Dec_2016.csv`) where the notebook expects it.
 - **Leakage control:** sales columns, `User_Score`, `User_Count` and `Critic_Count` are post-release information and are excluded. The notebook contains an `assert` that fails if any of them ends up in the feature set.
@@ -27,7 +27,7 @@ A regression model that predicts a video game's Metacritic critic score (0-100) 
 The grouped and time-based splits are the more realistic estimates. Predictions are pulled toward the middle of the score range, so the model cannot reliably identify very bad or very good games.
 
 ## How to run
-1. Open `CritiCast.ipynb` in Google Colab (or Jupyter).
+1. Open `Criticast.ipynb` in Google Colab (or Jupyter).
 2. Upload the Kaggle CSV to the session (or put it next to the notebook).
 3. Run all cells from top to bottom. The notebook trains the models, evaluates them, and saves the figures and the trained model (`criticast_model.joblib`).
 
